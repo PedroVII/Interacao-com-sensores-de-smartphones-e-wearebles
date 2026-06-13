@@ -94,7 +94,7 @@ public class MainActivity extends AppCompatActivity {
     private void pedirConexaoBluetooth() {
         new AlertDialog.Builder(this)
                 .setTitle("Bluetooth necessário")
-                .setMessage("Conecte um fone Bluetooth para continuar.")
+                .setMessage("Conecte um fone Bluetooth para continuar..")
                 .setPositiveButton("Abrir Bluetooth", (dialog, which) -> abrirConfiguracoesBluetooth())
                 .setNegativeButton("Cancelar", null)
                 .show();
