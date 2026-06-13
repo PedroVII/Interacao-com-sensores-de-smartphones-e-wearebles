@@ -22,7 +22,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Inicializa AudioHelper
         AudioHelper audioHelper = new AudioHelper(this);
 
         boolean isSpeakerAvailable =
@@ -31,19 +30,16 @@ public class MainActivity extends AppCompatActivity {
         boolean isBluetoothHeadsetConnected =
                 audioHelper.audioOutputAvailable(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP);
 
-        // Mostra status rápido
         Toast.makeText(
                 this,
                 "Speaker: " + isSpeakerAvailable + ", Bluetooth: " + isBluetoothHeadsetConnected,
                 Toast.LENGTH_SHORT
         ).show();
 
-        // Se não houver fone Bluetooth conectado, oferece abrir as configurações.
         if (!isBluetoothHeadsetConnected) {
             pedirConexaoBluetooth();
         }
 
-        // Botão de teste para tocar som (precisa do arquivo res/raw/alerta.mp3)
         Button bt = findViewById(R.id.button);
         bt.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -56,13 +52,10 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // (Opcional) suporte simples para items em ListView
         ListView listView = findViewById(R.id.listView);
-        // deixe a lista vazia por enquanto ou popule conforme necessário
     }
 
     private void tocarSom() {
-        // Verifique se o recurso existe e reproduza
         try {
             releaseMediaPlayer();
             mediaPlayer = MediaPlayer.create(this, R.raw.alerta);
